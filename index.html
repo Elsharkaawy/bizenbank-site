@@ -35,6 +35,14 @@ a{color:inherit;text-decoration:none}
 .ghost{background:#fff;color:var(--navy);border-color:var(--line)}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.stores{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+.store{display:inline-flex;align-items:center;gap:10px;background:#111;color:#fff;border-radius:12px;padding:8px 16px;min-width:170px;cursor:default;opacity:.92;position:relative}
+.store small{display:block;font-size:11px;opacity:.8;line-height:1.2}
+.store b{display:block;font-size:17px;line-height:1.2}
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:24px}
+.cbox{display:flex;flex-direction:column;gap:6px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;text-decoration:none;color:inherit;transition:transform .15s,box-shadow .15s}
+.cbox:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(13,44,107,.08)}
+.cbox .ci{font-size:26px}.cbox b{font-size:17px;color:var(--navy)}.cbox small{color:var(--muted);font-size:13px;line-height:1.6}
 </style>
 </head>
 <body>
@@ -60,7 +68,7 @@ header.s{border-bottom-color:var(--line)}
   <div class="wrap nav">
     <a class="brand" href="#top" aria-label="BizenBank"><img src="assets/logo-mark.png" alt=""><b>Bizen<span>Bank</span></b></a>
     <nav class="links" id="links" aria-label="القائمة">
-      <a href="#content">المحتوى</a><a href="#tests">الاختبارات</a><a href="#devices">الأجهزة</a><a href="#price">السعر</a><a href="#faq">أسئلة شائعة</a><a href="/about.html">من نحن</a>
+      <a href="#content">المحتوى</a><a href="#tests">الاختبارات</a><a href="#devices">الأجهزة</a><a href="#price">السعر</a><a href="#faq">أسئلة شائعة</a><a href="#contact">تواصل معنا</a><a href="/about.html">من نحن</a>
     </nav>
     <div class="navc">
       <a class="btn ghost app" href="https://app.bizenbank.com/sign-in">دخول</a>
@@ -376,6 +384,17 @@ h2{font-size:clamp(26px,3.2vw,40px);line-height:1.3;margin:6px 0 10px}
         <li>كل الكورس متاح 24 ساعة طول السنة على الجهاز اللي تختاره.</li>
       </ul>
       <div class="cta" style="margin-top:24px"><a class="btn navy app" href="https://app.bizenbank.com/sign-in">افتح المنصة من اللاب</a></div>
+      <div class="stores">
+        <span class="store" aria-disabled="true" title="قريباً على Google Play">
+          <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="#34A853" d="M3.6 2.2 13.4 12l-9.8 9.8c-.4-.2-.6-.6-.6-1.1V3.3c0-.5.2-.9.6-1.1z"/><path fill="#FBBC04" d="m16.8 15.4-3.4-3.4 3.4-3.4 3.9 2.2c1.1.6 1.1 1.8 0 2.4z"/><path fill="#4285F4" d="M3.6 21.8 13.4 12l3.4 3.4L5.2 22c-.6.3-1.1.2-1.6-.2z"/><path fill="#EA4335" d="M3.6 2.2c.5-.4 1-.5 1.6-.2l11.6 6.6-3.4 3.4z"/></svg>
+          <span><small>قريباً على</small><b class="en">Google Play</b></span>
+        </span>
+        <span class="store" aria-disabled="true" title="قريباً على App Store">
+          <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="#fff" d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.8-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.4.8c1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.6-1-2.6-4.1zM13.9 5c.7-.9 1.2-2 1.1-3.2-1 0-2.3.7-3 1.6-.7.8-1.3 2-1.1 3.1 1.1.1 2.3-.6 3-1.5z"/></svg>
+          <span><small>قريباً على</small><b class="en">App Store</b></span>
+        </span>
+      </div>
+      <p class="sub" style="font-size:14px;margin-top:8px">تطبيقات الموبايل هتنزل على المتاجر قريباً. لحد ما تنزل، المنصة كاملة شغالة من متصفح الموبايل واللاب.</p>
     </div>
     <div class="lap reveal" aria-hidden="true">
       <div class="sc"><div class="in">
@@ -466,6 +485,22 @@ footer{padding:36px 0 50px;color:var(--muted);font-size:14px}
     <details><summary>الكورس مناسب لمستوايا؟</summary><p>الأسئلة لكل المستويات من A1 (مبتدئ) لحد C2 (محترف). ابدأ بالاختبار التجريبي المجاني يطلّعلك مستواك، واتدرب على المستوى اللي محتاجه.</p></details>
   </div>
 </section>
+<section class="blk" id="contact" style="padding-top:20px;padding-bottom:40px">
+  <div class="wrap" style="max-width:860px">
+    <div class="center reveal"><div class="kick">تواصل معنا</div><h2>محتاج مساعدة؟ إحنا موجودين</h2></div>
+    <div class="contact-grid reveal">
+      <a class="cbox" href="mailto:support@bizenbank.com?subject=BizenBank%20-%20%D9%85%D8%B3%D8%A7%D8%B9%D8%AF%D8%A9">
+        <span class="ci">📧</span><b>الدعم الفني</b><span class="en" style="direction:ltr">support@bizenbank.com</span><small>ابعتلنا أي سؤال عن حسابك أو الاشتراك أو الدفع.</small>
+      </a>
+      <a class="cbox" href="/about.html">
+        <span class="ci">ℹ️</span><b>من نحن</b><span>رؤيتنا ورسالتنا</span><small>BizenBank منصة لتطوير الإنجليزي المهني ولغة البنوك والأعمال.</small>
+      </a>
+      <a class="cbox app" href="https://app.bizenbank.com/sign-in">
+        <span class="ci">🌐</span><b>المنصة</b><span class="en" style="direction:ltr">app.bizenbank.com</span><small>ادخل حسابك من أي متصفح على الموبايل أو اللاب.</small>
+      </a>
+    </div>
+  </div>
+</section>
 <section style="padding:20px 0 10px">
   <div class="wrap"><div class="final reveal"><div><h2>ابدأ النهارده ببلاش</h2><p>اعمل حسابك واعرف مستواك في دقايق.</p></div><a class="btn gold app" href="https://app.bizenbank.com/sign-in">ابدأ مجاناً</a></div></div>
 </section>
@@ -473,7 +508,7 @@ footer{padding:36px 0 50px;color:var(--muted);font-size:14px}
   <div class="wrap foot">
     <div class="brand"><img src="assets/logo-mark.png" alt=""><b>Bizen<span>Bank</span></b></div>
     <div>© 2026 BizenBank · كل الحقوق محفوظة. المحتوى محمي بقانون حماية حقوق الملكية الفكرية رقم 82 لسنة 2002.</div>
-    <div style="display:flex;gap:18px"><a href="#faq">أسئلة شائعة</a><a href="/about.html">من نحن</a><a href="/privacy.html">الخصوصية</a><a class="app" href="https://app.bizenbank.com/sign-in">دخول</a></div>
+    <div style="display:flex;gap:18px;flex-wrap:wrap"><a href="#faq">أسئلة شائعة</a><a href="#contact">تواصل معنا</a><a href="/about.html">من نحن</a><a href="/privacy.html">الخصوصية</a><a class="app" href="https://app.bizenbank.com/sign-in">دخول</a></div>
   </div>
 </footer>
 
