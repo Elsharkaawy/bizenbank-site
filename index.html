@@ -250,6 +250,59 @@ header.s{border-bottom-color:var(--line)}
     <div><b>6</b><span>مستويات من A1 لـ C2</span></div>
   </div>
 </section>
+<style>
+.pricing{background:linear-gradient(180deg,#fff,var(--bg));border-top:1px solid var(--line)}
+.pg{display:grid;grid-template-columns:1.1fr .9fr;gap:22px;align-items:stretch}
+.plan{border-radius:26px;padding:32px;background:var(--navy);color:#fff;position:relative;overflow:hidden}
+.plan:after{content:"";position:absolute;width:320px;height:320px;border-radius:50%;background:rgba(242,181,68,.13);left:-90px;bottom:-140px}
+.badge{display:inline-block;background:var(--gold);color:var(--deep);font-weight:700;font-size:13px;padding:4px 12px;border-radius:999px}
+.amt{display:flex;align-items:baseline;gap:10px;margin:14px 0 2px;flex-wrap:wrap}
+.amt b{font-family:Inter;font-size:60px;font-weight:800;color:var(--gold);line-height:1}
+.amt s{font-family:Inter;color:#9FB0D3;font-size:22px}
+.was{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:16px}
+.old{position:relative;font-family:Inter;font-weight:800;font-size:38px;line-height:1;color:#C3CDE3;padding:2px 6px}
+.old small{font-family:"IBM Plex Sans Arabic";font-size:15px;font-weight:600}
+.old:before,.old:after{content:"";position:absolute;left:-4px;right:-4px;top:50%;height:4px;border-radius:2px;background:#E5484D;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.old:before{transform:rotate(-14deg)}.old:after{transform:rotate(14deg)}
+.save{background:#E5484D;color:#fff;font-weight:700;font-size:15px;border-radius:999px;padding:6px 14px;box-shadow:0 6px 16px rgba(229,72,77,.35);animation:pulse2 2.2s infinite}
+@keyframes pulse2{50%{transform:scale(1.06)}}
+.plan .note{color:#C9D4EC;font-size:14px}
+.plan ul{list-style:none;padding:0;margin:20px 0 26px;display:grid;gap:10px;position:relative;z-index:1}
+.plan li:before{content:"✓";color:var(--gold);font-weight:700;margin-inline-end:8px}
+.plan .btn{position:relative;z-index:1}
+.side2{display:grid;gap:14px}
+.side2 .sec{display:flex;gap:14px;align-items:flex-start;padding:20px}
+.side2 p{margin:2px 0 0;color:var(--muted);font-size:15px}
+@media (max-width:960px){.pg{grid-template-columns:1fr}}
+</style>
+<section class="blk pricing" id="price" style="padding-top:36px">
+  <div class="wrap">
+    <div class="center reveal"><div class="kick">السعر</div><h2>اشتراك واحد، سنة كاملة</h2><p class="sub">من غير اشتراك شهري. ادفع مرة واحدة واتدرب طول السنة 24 ساعة.</p></div>
+    <div class="pg">
+      <div class="plan reveal">
+        <span class="badge">سعر الموقع · خصم 20% عن التطبيق</span>
+        <h3 style="margin:14px 0 0;font-size:24px">الكورس الشامل</h3>
+        <div class="was"><span class="old" aria-label="السعر قبل الخصم 2,500 جنيه">2,500 <small>جنيه</small></span><span class="save">وفّر 500 جنيه</span></div>
+        <div class="amt"><b>2,000</b><span>جنيه بس</span></div>
+        <div class="note">دفعة واحدة · سنة كاملة من يوم التفعيل</div>
+        <ul>
+          <li>أكتر من 3,000 سؤال تدريب لكل المستويات من A1 لـ C2</li>
+          <li>كل سؤال بالتصحيح والشرح بالعربي</li>
+          <li>حوالي 1,000 تسجيل استماع بالنص والترجمة</li>
+          <li>50 اختبار كامل زي الحقيقي بالحل النموذجي</li>
+          <li>الاختبار التجريبي من غير حدود، وتقييم مستواك مع كل اختبار</li>
+          <li>على الموبايل واللاب (ويندوز وماك)</li>
+        </ul>
+        <a class="btn gold app" href="https://app.bizenbank.com/plans">اشترك في الكورس الشامل</a>
+      </div>
+      <div class="side2">
+        <div class="sec reveal"><div class="ico">🆓</div><div><b>جرّب الأول ببلاش</b><p>أسئلة مجانية من كل نوع، واختبار تجريبي مجاني يطلّعلك مستواك قبل ما تدفع.</p></div></div>
+        <div class="sec reveal"><div class="ico">🎁</div><div><b>ادعي أصحابك واكسب</b><p>خصومات تصل إلى 100% من قيمة الكورس الشامل لما تشارك أصحابك التطبيق ويشتركوا من خلالك.</p></div></div>
+        <div class="sec reveal"><div class="ico">💻</div><div><b>نسخة كمبيوتر ونسخة موبايل</b><p>تقدر تفتح حسابك على جهاز واحد فقط في نفس التوقيت.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
 
 <style>
 section.blk{padding:80px 0}
@@ -414,59 +467,6 @@ h2{font-size:clamp(26px,3.2vw,40px);line-height:1.3;margin:6px 0 10px}
   </div>
 </section>
 
-<style>
-.pricing{background:linear-gradient(180deg,#fff,var(--bg));border-top:1px solid var(--line)}
-.pg{display:grid;grid-template-columns:1.1fr .9fr;gap:22px;align-items:stretch}
-.plan{border-radius:26px;padding:32px;background:var(--navy);color:#fff;position:relative;overflow:hidden}
-.plan:after{content:"";position:absolute;width:320px;height:320px;border-radius:50%;background:rgba(242,181,68,.13);left:-90px;bottom:-140px}
-.badge{display:inline-block;background:var(--gold);color:var(--deep);font-weight:700;font-size:13px;padding:4px 12px;border-radius:999px}
-.amt{display:flex;align-items:baseline;gap:10px;margin:14px 0 2px;flex-wrap:wrap}
-.amt b{font-family:Inter;font-size:60px;font-weight:800;color:var(--gold);line-height:1}
-.amt s{font-family:Inter;color:#9FB0D3;font-size:22px}
-.was{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:16px}
-.old{position:relative;font-family:Inter;font-weight:800;font-size:38px;line-height:1;color:#C3CDE3;padding:2px 6px}
-.old small{font-family:"IBM Plex Sans Arabic";font-size:15px;font-weight:600}
-.old:before,.old:after{content:"";position:absolute;left:-4px;right:-4px;top:50%;height:4px;border-radius:2px;background:#E5484D;box-shadow:0 1px 4px rgba(0,0,0,.25)}
-.old:before{transform:rotate(-14deg)}.old:after{transform:rotate(14deg)}
-.save{background:#E5484D;color:#fff;font-weight:700;font-size:15px;border-radius:999px;padding:6px 14px;box-shadow:0 6px 16px rgba(229,72,77,.35);animation:pulse2 2.2s infinite}
-@keyframes pulse2{50%{transform:scale(1.06)}}
-.plan .note{color:#C9D4EC;font-size:14px}
-.plan ul{list-style:none;padding:0;margin:20px 0 26px;display:grid;gap:10px;position:relative;z-index:1}
-.plan li:before{content:"✓";color:var(--gold);font-weight:700;margin-inline-end:8px}
-.plan .btn{position:relative;z-index:1}
-.side2{display:grid;gap:14px}
-.side2 .sec{display:flex;gap:14px;align-items:flex-start;padding:20px}
-.side2 p{margin:2px 0 0;color:var(--muted);font-size:15px}
-@media (max-width:960px){.pg{grid-template-columns:1fr}}
-</style>
-<section class="blk pricing" id="price">
-  <div class="wrap">
-    <div class="center reveal"><div class="kick">السعر</div><h2>اشتراك واحد، سنة كاملة</h2><p class="sub">من غير اشتراك شهري. ادفع مرة واحدة واتدرب طول السنة 24 ساعة.</p></div>
-    <div class="pg">
-      <div class="plan reveal">
-        <span class="badge">سعر الموقع · خصم 20% عن التطبيق</span>
-        <h3 style="margin:14px 0 0;font-size:24px">الكورس الشامل</h3>
-        <div class="was"><span class="old" aria-label="السعر قبل الخصم 2,500 جنيه">2,500 <small>جنيه</small></span><span class="save">وفّر 500 جنيه</span></div>
-        <div class="amt"><b>2,000</b><span>جنيه بس</span></div>
-        <div class="note">دفعة واحدة · سنة كاملة من يوم التفعيل</div>
-        <ul>
-          <li>أكتر من 3,000 سؤال تدريب لكل المستويات من A1 لـ C2</li>
-          <li>كل سؤال بالتصحيح والشرح بالعربي</li>
-          <li>حوالي 1,000 تسجيل استماع بالنص والترجمة</li>
-          <li>50 اختبار كامل زي الحقيقي بالحل النموذجي</li>
-          <li>الاختبار التجريبي من غير حدود، وتقييم مستواك مع كل اختبار</li>
-          <li>على الموبايل واللاب (ويندوز وماك)</li>
-        </ul>
-        <a class="btn gold app" href="https://app.bizenbank.com/plans">اشترك في الكورس الشامل</a>
-      </div>
-      <div class="side2">
-        <div class="sec reveal"><div class="ico">🆓</div><div><b>جرّب الأول ببلاش</b><p>أسئلة مجانية من كل نوع، واختبار تجريبي مجاني يطلّعلك مستواك قبل ما تدفع.</p></div></div>
-        <div class="sec reveal"><div class="ico">🎁</div><div><b>ادعي أصحابك واكسب</b><p>خصومات تصل إلى 100% من قيمة الكورس الشامل لما تشارك أصحابك التطبيق ويشتركوا من خلالك.</p></div></div>
-        <div class="sec reveal"><div class="ico">💻</div><div><b>نسخة كمبيوتر ونسخة موبايل</b><p>تقدر تفتح حسابك على جهاز واحد فقط في نفس التوقيت.</p></div></div>
-      </div>
-    </div>
-  </div>
-</section>
 
 <style>
 details{background:#fff;border:1px solid var(--line);border-radius:16px;padding:0 20px;margin-bottom:10px}
@@ -493,24 +493,18 @@ footer{padding:36px 0 50px;color:var(--muted);font-size:14px}
     <details><summary>الكورس مناسب لمستوايا؟</summary><p>الأسئلة لكل المستويات من A1 (مبتدئ) لحد C2 (محترف). ابدأ بالاختبار التجريبي المجاني يطلّعلك مستواك، واتدرب على المستوى اللي محتاجه.</p></details>
   </div>
 </section>
-<section class="blk" id="contact" style="padding-top:20px;padding-bottom:40px">
-  <div class="wrap" style="max-width:860px">
+<section style="padding:20px 0 10px">
+  <div class="wrap"><div class="final reveal"><div><h2>ابدأ النهارده ببلاش</h2><p>اعمل حسابك واعرف مستواك في دقايق.</p></div><a class="btn gold app" href="https://app.bizenbank.com/sign-in">ابدأ مجاناً</a></div></div>
+</section>
+<section class="blk" id="contact" style="padding-top:30px;padding-bottom:40px">
+  <div class="wrap" style="max-width:560px">
     <div class="center reveal"><div class="kick">تواصل معنا</div><h2>محتاج مساعدة؟ إحنا موجودين</h2></div>
-    <div class="contact-grid reveal">
-      <a class="cbox" href="mailto:support@bizenbank.com?subject=BizenBank%20-%20%D9%85%D8%B3%D8%A7%D8%B9%D8%AF%D8%A9">
+    <div class="reveal">
+      <a class="cbox" style="align-items:center;text-align:center" href="mailto:support@bizenbank.com?subject=BizenBank%20-%20%D9%85%D8%B3%D8%A7%D8%B9%D8%AF%D8%A9">
         <span class="ci">📧</span><b>الدعم الفني</b><span class="en" style="direction:ltr">support@bizenbank.com</span><small>ابعتلنا أي سؤال عن حسابك أو الاشتراك أو الدفع.</small>
-      </a>
-      <a class="cbox" href="/about.html">
-        <span class="ci">ℹ️</span><b>من نحن</b><span>رؤيتنا ورسالتنا</span><small>BizenBank منصة لتطوير الإنجليزي المهني ولغة البنوك والأعمال.</small>
-      </a>
-      <a class="cbox app" href="https://app.bizenbank.com/sign-in">
-        <span class="ci">🌐</span><b>المنصة</b><span class="en" style="direction:ltr">app.bizenbank.com</span><small>ادخل حسابك من أي متصفح على الموبايل أو اللاب.</small>
       </a>
     </div>
   </div>
-</section>
-<section style="padding:20px 0 10px">
-  <div class="wrap"><div class="final reveal"><div><h2>ابدأ النهارده ببلاش</h2><p>اعمل حسابك واعرف مستواك في دقايق.</p></div><a class="btn gold app" href="https://app.bizenbank.com/sign-in">ابدأ مجاناً</a></div></div>
 </section>
 <footer>
   <div class="wrap foot">
