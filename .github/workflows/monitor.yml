@@ -1,0 +1,64 @@
+name: uptime-monitor
+# Runs in this PUBLIC repo so it uses no paid Actions minutes (moved from the private app repo, Dec 2026).
+# Checks every 30 minutes that BizenBank's services are up.
+# On failure it opens a GitHub issue (GitHub emails the repo owner); on recovery it closes it.
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+
+permissions:
+  issues: write
+  contents: read
+
+concurrency:
+  group: uptime-monitor
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      SUPABASE_URL: https://peaocxxosdwbbxhwsatx.supabase.co
+      PUB: sb_publishable_9Agtk64a2cYwX3riqyZGSw_3eY8VbWU
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Run checks
+        id: run
+        shell: bash
+        run: |
+          fail=""
+          check () { # name url maxcode [header...]
+            local name="$1" url="$2" max="$3"; shift 3
+            local code=000
+            for t in 1 2 3; do
+              code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 "$@" "$url" || echo 000)
+              if [ "$code" != "000" ] && [ "$code" -le "$max" ]; then echo "OK   $name $code"; return; fi
+              sleep 20
+            done
+            echo "FAIL $name $code"; fail="$fail\n- $name: HTTP $code"
+          }
+          check "App (app.bizenbank.com)"  https://app.bizenbank.com 299
+          check "Website (www.bizenbank.com)" https://www.bizenbank.com 299
+          check "Sign-in service (Supabase Auth)" "$SUPABASE_URL/auth/v1/health" 299 -H "apikey: $PUB"
+          check "Database (Supabase)" "$SUPABASE_URL/rest/v1/tips?select=id&limit=1" 499 -H "apikey: $PUB"
+          check "Audio and pictures (Cloudflare worker)" https://bizenbank-media.sherqway-0d9.workers.dev/ 499
+          printf "%b" "$fail" > fail.txt
+          echo "failed=$([ -n "$fail" ] && echo 1 || echo 0)" >> "$GITHUB_OUTPUT"
+
+      - name: Open or close the alert issue
+        shell: bash
+        run: |
+          open=$(gh issue list -R "$GITHUB_REPOSITORY" --state open --search "in:title BizenBank down" --json number -q '.[0].number')
+          if [ "${{ steps.run.outputs.failed }}" = "1" ]; then
+            body="Automatic check at $(date -u '+%Y-%m-%d %H:%M UTC') found a problem:$(printf '\n')$(cat fail.txt)$(printf '\n\n')Run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+            if [ -z "$open" ]; then
+              gh issue create -R "$GITHUB_REPOSITORY" --title "⚠️ BizenBank down — service not responding" --body "$body" --assignee "$GITHUB_REPOSITORY_OWNER"
+            else
+              gh issue comment "$open" -R "$GITHUB_REPOSITORY" --body "$body"
+            fi
+            exit 1
+          elif [ -n "$open" ]; then
+            gh issue close "$open" -R "$GITHUB_REPOSITORY" --comment "✅ All services are back up ($(date -u '+%Y-%m-%d %H:%M UTC'))."
+          fi
