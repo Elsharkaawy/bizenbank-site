@@ -100,7 +100,7 @@ header.s{border-bottom-color:var(--line)}
 .fl.chg{opacity:0;transform:translateY(6px)}
 .fl{transition:opacity .3s,transform .3s}
 .fl.a{top:40px;right:-4px}.fl.b{bottom:170px;left:-6px;animation-delay:-3s}
-@media (max-width:960px){.hg{grid-template-columns:1fr}.fl.a{right:4px}.fl.b{left:4px}}
+@media (max-width:960px){.hg{grid-template-columns:1fr;gap:18px}.stage{order:-1;padding-top:0}.hero{padding-top:18px}.fl.a{right:4px}.fl.b{left:4px}}
 </style>
 <section class="hero">
   <div class="wrap hg">
@@ -217,7 +217,7 @@ header.s{border-bottom-color:var(--line)}
         <div style="color:var(--muted)">كل اختبار حوالي 80 سؤال في 85 دقيقة</div>
         <div class="m-tab"><span>الرئيسية</span><span>التدريب</span><b>الاختبارات</b><span>حسابي</span></div>
       </div>
-      <div class="slide" data-cap="ادعي أصحابك واكسب خصومات" data-a="75%|خصم لحد
+      <div class="slide" data-cap="ادعي أصحابك واكسب خصومات" data-a="100%|خصم لحد
 مع دعوة أصحابك" data-b="6|شهور مجاناً
 لـ 20 صاحب">
         <div class="m-h">مركز المكافآت</div>
@@ -423,6 +423,13 @@ h2{font-size:clamp(26px,3.2vw,40px);line-height:1.3;margin:6px 0 10px}
 .amt{display:flex;align-items:baseline;gap:10px;margin:14px 0 2px;flex-wrap:wrap}
 .amt b{font-family:Inter;font-size:60px;font-weight:800;color:var(--gold);line-height:1}
 .amt s{font-family:Inter;color:#9FB0D3;font-size:22px}
+.was{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:16px}
+.old{position:relative;font-family:Inter;font-weight:800;font-size:38px;line-height:1;color:#C3CDE3;padding:2px 6px}
+.old small{font-family:"IBM Plex Sans Arabic";font-size:15px;font-weight:600}
+.old:before,.old:after{content:"";position:absolute;left:-4px;right:-4px;top:50%;height:4px;border-radius:2px;background:#E5484D;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.old:before{transform:rotate(-14deg)}.old:after{transform:rotate(14deg)}
+.save{background:#E5484D;color:#fff;font-weight:700;font-size:15px;border-radius:999px;padding:6px 14px;box-shadow:0 6px 16px rgba(229,72,77,.35);animation:pulse2 2.2s infinite}
+@keyframes pulse2{50%{transform:scale(1.06)}}
 .plan .note{color:#C9D4EC;font-size:14px}
 .plan ul{list-style:none;padding:0;margin:20px 0 26px;display:grid;gap:10px;position:relative;z-index:1}
 .plan li:before{content:"✓";color:var(--gold);font-weight:700;margin-inline-end:8px}
@@ -439,7 +446,8 @@ h2{font-size:clamp(26px,3.2vw,40px);line-height:1.3;margin:6px 0 10px}
       <div class="plan reveal">
         <span class="badge">سعر الموقع · خصم 20% عن التطبيق</span>
         <h3 style="margin:14px 0 0;font-size:24px">الكورس الشامل</h3>
-        <div class="amt"><b>2,000</b><span>جنيه</span><s>2,500</s></div>
+        <div class="was"><span class="old" aria-label="السعر قبل الخصم 2,500 جنيه">2,500 <small>جنيه</small></span><span class="save">وفّر 500 جنيه</span></div>
+        <div class="amt"><b>2,000</b><span>جنيه بس</span></div>
         <div class="note">دفعة واحدة · سنة كاملة من يوم التفعيل</div>
         <ul>
           <li>أكتر من 3,000 سؤال تدريب لكل المستويات من A1 لـ C2</li>
@@ -453,8 +461,8 @@ h2{font-size:clamp(26px,3.2vw,40px);line-height:1.3;margin:6px 0 10px}
       </div>
       <div class="side2">
         <div class="sec reveal"><div class="ico">🆓</div><div><b>جرّب الأول ببلاش</b><p>أسئلة مجانية من كل نوع، واختبار تجريبي مجاني يطلّعلك مستواك قبل ما تدفع.</p></div></div>
-        <div class="sec reveal"><div class="ico">🎁</div><div><b>ادعي أصحابك واكسب</b><p>خصومات لحد 75%، والكورس مجاناً 6 شهور لما أصحابك يشتركوا من لينكك.</p></div></div>
-        <div class="sec reveal"><div class="ico">💻</div><div><b>موبايل ولاب</b><p>نفس الحساب على أي جهاز، وجهاز واحد في نفس الوقت.</p></div></div>
+        <div class="sec reveal"><div class="ico">🎁</div><div><b>ادعي أصحابك واكسب</b><p>خصومات تصل إلى 100% من قيمة الكورس الشامل لما تشارك أصحابك التطبيق ويشتركوا من خلالك.</p></div></div>
+        <div class="sec reveal"><div class="ico">💻</div><div><b>نسخة كمبيوتر ونسخة موبايل</b><p>تقدر تفتح حسابك على جهاز واحد فقط في نفس التوقيت.</p></div></div>
       </div>
     </div>
   </div>
